@@ -1,11 +1,10 @@
 <resources>
     <string name="app_name">MyFirstApp</string>
+    <string name="guess_num">נחש את המספר</string>
+    <string name="insert">הכנס מספר בין 1 ל־100</string>
+    <string name="check_guess">בדוק ניחוש</string>
+    <string name="newgame">משחק חדש</string>
+    <string name="tries">ניסיונות: 0</string>
 
-    <string name="user_name">ישראל ישראלי</string>
-    <string name="send_message">שלח הודעה</string>
-    <string name="follow">עקוב</string>
-    <string name="following">במעקב</string>
-    <string name="opening_chat">פותח צ\'אט...</string>
-    <string name="started_following">התחלת לעקוב!</string>
 
 </resources>
