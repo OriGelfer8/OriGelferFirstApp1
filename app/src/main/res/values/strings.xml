@@ -5,6 +5,9 @@
     <string name="check_guess">בדוק ניחוש</string>
     <string name="newgame">משחק חדש</string>
     <string name="tries">ניסיונות: 0</string>
+    <string name="ten">+10</string>
+    <string name="minus_ten">-10</string>
+    <string name="trophy">גביע ניצחון</string>
 
 
 </resources>
