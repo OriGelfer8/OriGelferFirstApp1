@@ -22,6 +22,8 @@ import nl.dionsegijn.konfetti.core.emitter.Emitter;
 public class MainActivity extends AppCompatActivity implements View.OnClickListener {
 
     EditText guessInput;
+    EditText min,max;
+    int minNum,maxNum;
     Button checkButton;
     Button newGameButton;
 
@@ -34,8 +36,9 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
     KonfettiView konfettiView;
     Button btnPlus10;
+
     Button btnMinus10;
-    ImageView trophy;
+    ImageView ivTrophy;
 
     final int MAX_ATTEMPTS = 10;
 
@@ -45,6 +48,8 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         setContentView(R.layout.activity_main);
 
         guessInput = findViewById(R.id.guessInput);
+        min = findViewById(R.id.min);
+        max = findViewById(R.id.max);
 
         checkButton = findViewById(R.id.checkButton);
         checkButton.setOnClickListener(this);
@@ -64,10 +69,18 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         btnMinus10 = findViewById(R.id.btnMinus10);
         btnMinus10.setOnClickListener(this);
 
-        trophy = findViewById(R.id.trophy);
-        trophy.setVisibility(View.GONE);
+        ivTrophy = findViewById(R.id.ivTrophy);
+        ivTrophy.setVisibility(View.GONE);
 
         startNewGame();
+    }
+
+    private void setListeners() {
+        //
+    }
+
+    private void initViews() {
+        //
     }
 
     @Override
@@ -96,8 +109,8 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
                 return;
             }
 
-            if (guess < 1 || guess > 100) {
-                Toast.makeText(this, "הכנס מספר בין 1 ל-100", Toast.LENGTH_SHORT).show();
+            if (guess < minNum || guess > maxNum) {
+                Toast.makeText(this, "הכנס מספר בין " + minNum + " ל-" + maxNum, Toast.LENGTH_SHORT).show();
                 return;
             }
 
@@ -122,7 +135,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
                 feedback.setText("כל הכבוד! גילית את המספר הנכון ב-" + counter + " ניסיונות");
                 feedback.setTextColor(Color.GREEN);
 
-                trophy.setVisibility(View.VISIBLE);
+                ivTrophy.setVisibility(View.VISIBLE);
                 gameOver = true;
 
                 // יצירת קונפטי
@@ -176,7 +189,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
                 return;
             }
 
-            if (currentGuess + 10 <= 100) {
+            if (currentGuess + 10 <= maxNum) {
                 guessInput.setText(String.valueOf(currentGuess + 10));
             }
         }
@@ -196,7 +209,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
                 return;
             }
 
-            if (currentGuess - 10 >= 1) {
+            if (currentGuess - 10 >= minNum) {
                 guessInput.setText(String.valueOf(currentGuess - 10));
             }
         }
@@ -210,25 +223,49 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     // התחלת משחק חדש ואיפוס כל הנתונים
     public void startNewGame() {
 
+        String minText = min.getText().toString().trim();
+        String maxText = max.getText().toString().trim();
+
+        if (minText.isEmpty() || maxText.isEmpty()) {
+            Toast.makeText(this, "נא להכניס מינימום ומקסימום", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        try {
+            minNum = Integer.parseInt(minText);
+            maxNum = Integer.parseInt(maxText);
+        } catch (NumberFormatException e) {
+            Toast.makeText(this, "נא להכניס מספרים תקינים", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        if (minNum >= maxNum) {
+            Toast.makeText(this, "המקסימום חייב להיות גדול מהמינימום", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
         Random random = new Random();
-        randomNumber = random.nextInt(100) + 1;
+        randomNumber = random.nextInt(maxNum - minNum + 1) + minNum;
 
         counter = 0;
         gameOver = false;
 
-        guessInput.setText("");
+        guessInput.setText(String.valueOf((maxNum + minNum) / 2));
 
         feedback.setText("");
         feedback.setTextColor(Color.BLACK);
 
         attempts.setText("מספר ניסיונות: 0");
 
-        trophy.setVisibility(View.GONE);
+        ivTrophy.setVisibility(View.GONE);
         konfettiView.setVisibility(View.GONE);
 
         checkButton.setEnabled(true);
         btnPlus10.setEnabled(true);
         btnMinus10.setEnabled(true);
+
+        min.setEnabled(false);
+        max.setEnabled(false);
     }
 
     // חישוב רמת הקרבה למספר

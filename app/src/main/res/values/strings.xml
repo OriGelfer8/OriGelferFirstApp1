@@ -8,6 +8,8 @@
     <string name="ten">+10</string>
     <string name="minus_ten">-10</string>
     <string name="trophy">גביע ניצחון</string>
+    <string name="min">הכנס מינימום</string>
+    <string name="max">הכנס מקסימום</string>
 
 
 </resources>
